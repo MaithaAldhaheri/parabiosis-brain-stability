@@ -5,20 +5,24 @@ name = "parabiosis-brain-stability"
 description = "Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery and parabiosis partner age."
 authors = ["Maitha Aldhaheri <maitha.aldhaheri@mbzuai.ac.ae>"]
 channels = ["conda-forge", "bioconda"]
-platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
 version = "0.1.0"
 
 [dependencies]
-python = "3.13.*"
 quarto = ">=1.9"
-jupyterlab = ">=4"
-ipykernel = ">=7"
-pandas = ">=2"
-matplotlib = ">=3.9"
-papermill = ">=2.6"   # Quarto needs it for report parameters (-P)
+r-base = ">=4.5.3,<4.6"
+r-knitr = ">=1.52,<2"
+r-rmarkdown = ">=2.32,<3"
+r-yaml = ">=2.3.12,<3"
+r-statmod = ">=1.5.2,<2"
+bioconductor-mouseagingdata = ">=1.6.0,<2"
+bioconductor-singlecellexperiment = ">=1.32.0,<2"
+bioconductor-scuttle = ">=1.20.0,<2"
+bioconductor-edger = ">=4.10.7,<5"
+bioconductor-limma = ">=3.68.5,<4"
 
 [tasks]
-check = { cmd = "python --version && quarto --version", description = "Check that the tools work" }
+check = { cmd = "R --version && quarto --version", description = "Check that the tools work" }
 # `reproduce` must rebuild every result from the raw data with one command.
-# The lessons replace this placeholder with real steps.
-reproduce = { cmd = "python -c \"print('Nothing to reproduce yet: add your steps to the reproduce task in pixi.toml')\"", description = "Rebuild all results from raw data" }
+# Filled in as the analysis scripts are added.
+reproduce = { cmd = "echo 'Nothing to reproduce yet'", description = "Rebuild all results from raw data" }

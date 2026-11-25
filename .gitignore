@@ -32,3 +32,6 @@ reports/*_files/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Package file left behind by the bioconda post-install script
+*.tgz
