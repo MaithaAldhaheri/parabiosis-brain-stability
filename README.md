@@ -1,6 +1,6 @@
 # Gene Stability in the Aging and Parabiosed Mouse Brain
 
-Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery and parabiosis partner age.
+Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery, and parabiosis partner age.
 
 Author: Maitha Aldhaheri ([ORCID 0009-0002-4798-7482](https://orcid.org/0009-0002-4798-7482))
 
@@ -43,8 +43,7 @@ Each folder has its own `README.md` with more detail.
 
 Processed 10x Genomics single-cell RNA-seq from the mouse brain parabiosis
 study of Ximerakis & Holton et al. (2023, *Nature Aging* 3:327–345,
-doi:10.1038/s43587-023-00373-6). The original data are in GEO under
-[GSE222510](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222510).
+doi:10.1038/s43587-023-00373-6).
 
 The analysis uses the processed `SingleCellExperiment` object distributed by the
 Bioconductor package [MouseAgingData](https://bioconductor.org/packages/MouseAgingData/)
@@ -52,9 +51,29 @@ through ExperimentHub (ID `EH9484`, title `Parabiosis10x`): 105,329 cells,
 20,905 genes, 50 animals in six groups.
 
 `pixi run download` fetches it into `data/raw/` and checks it against the
-SHA-256 checksum in `metadata/checksums.sha256`.
+SHA-256 checksum in `metadata/checksums.sha256`. Sample information and a data
+dictionary are in `metadata/`.
 
-License: TO CHECK
+### Data availability
+
+The data are public. The authors deposited the raw data in NCBI GEO under
+accession [GSE222510](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222510);
+the study can also be explored on the Broad Single Cell Portal
+([SCP2011](https://singlecell.broadinstitute.org/single_cell/study/SCP2011/aging-mouse-brain-parabiosis)).
+This project uses the processed object from Bioconductor ExperimentHub
+(record `EH9484`, downloaded from
+`https://experimenthub.bioconductor.org/fetch/9550`; SHA-256 in
+`metadata/checksums.sha256`), distributed by the MouseAgingData package
+(Artistic-2.0).
+
+GEO data carry no formal license: NCBI places no restrictions on their use or
+distribution, but submitters may hold rights in their data
+([GEO disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html)).
+Please cite the original study when reusing them.
+
+The raw data are not stored in this repository. `pixi run download` fetches
+and verifies them, and `pixi run reproduce` regenerates all derived data in
+`data/processed/` and `results/` from the raw file.
 
 ## How to cite
 
@@ -62,7 +81,8 @@ See `CITATION.cff`. GitHub shows a "Cite this repository" button for it.
 
 ## License
 
-Code: MIT, see `LICENSE`. Text and data: TO CHECK
+Code: MIT, see `LICENSE`. Text (this README and the report): CC-BY-4.0.
+Data: see [Data availability](#data-availability).
 
 ---
 Project layout generated from the Reproducible and Open Science project template
