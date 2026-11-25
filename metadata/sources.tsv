@@ -1,0 +1,2 @@
+name	url	md5	unpack	dest
+parabiosis_sce	https://experimenthub.bioconductor.org/fetch/9550	none	none	data/raw/parabiosis_sce.rds
