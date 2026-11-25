@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Gene Stability in the Aging and Parabiosed Mouse Brain"
+abstract: "Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery and parabiosis partner age."
+type: software
+authors:
+  - given-names: "Maitha"
+    family-names: "Aldhaheri"
+    email: "maitha.aldhaheri@mbzuai.ac.ae"
+    orcid: "https://orcid.org/0009-0002-4798-7482"
+repository-code: "https://github.com/MaithaAldhaheri/parabiosis-brain-stability"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-25"
