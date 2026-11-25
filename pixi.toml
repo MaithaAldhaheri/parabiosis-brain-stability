@@ -20,9 +20,11 @@ bioconductor-singlecellexperiment = ">=1.32.0,<2"
 bioconductor-scuttle = ">=1.20.0,<2"
 bioconductor-edger = ">=4.10.7,<5"
 bioconductor-limma = ">=3.68.5,<4"
+r-digest = ">=0.6.39,<0.7"
 
 [tasks]
 check = { cmd = "R --version && quarto --version", description = "Check that the tools work" }
+download = { cmd = "Rscript scripts/download_data.R", description = "Download the raw data and verify checksums" }
 # `reproduce` must rebuild every result from the raw data with one command.
-# Filled in as the analysis scripts are added.
-reproduce = { cmd = "echo 'Nothing to reproduce yet'", description = "Rebuild all results from raw data" }
+# More steps are added as the analysis scripts are written.
+reproduce = { depends-on = ["download"], description = "Rebuild all results from raw data" }
