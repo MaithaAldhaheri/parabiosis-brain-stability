@@ -9,3 +9,7 @@ Raw data exactly as you received it.
 - Record where each file comes from and its checksum in `metadata/`.
 - The files are not committed to Git (see `.gitignore`); the download script
   and the checksums are.
+
+
+In this project: one file, `parabiosis_sce.rds` (about 367 MB), the processed
+`SingleCellExperiment` object from ExperimentHub `EH9484`.
