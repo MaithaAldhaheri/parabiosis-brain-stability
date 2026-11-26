@@ -27,4 +27,5 @@ check = { cmd = "R --version && quarto --version", description = "Check that the
 download = { cmd = "Rscript scripts/download_data.R", description = "Download the raw data and verify checksums" }
 # `reproduce` must rebuild every result from the raw data with one command.
 # More steps are added as the analysis scripts are written.
-reproduce = { depends-on = ["download"], description = "Rebuild all results from raw data" }
+part-a = { cmd = "Rscript scripts/part_a.R", depends-on = ["download"], description = "Part A: age effect in the unpaired animals" }
+reproduce = [{ task = "part-a" }]

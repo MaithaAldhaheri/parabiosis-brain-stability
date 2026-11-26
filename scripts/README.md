@@ -1,7 +1,12 @@
 # scripts
 
-Code you write: Python scripts, shell scripts, small helpers.
+Analysis code (R). Run each script through its Pixi task from the project
+folder, so it uses the project's environment and relative paths:
 
-- Run scripts from the project folder (`pixi run python scripts/x.py`), and use
-  paths relative to the project folder, never absolute paths like `/Users/me/...`.
-- Turn repeated commands into Pixi tasks in `pixi.toml`.
+| Script | Task | What it does |
+|--------|------|--------------|
+| `download_data.R` | `pixi run download` | Downloads the raw data, checks its SHA-256, makes it read-only |
+| `part_a.R` | `pixi run part-a` | Part A: age effect in the unpaired animals → `results/part_a/` |
+
+`pixi run reproduce` runs all steps in order. Settings come from
+`config/config.yaml`.

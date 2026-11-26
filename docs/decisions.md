@@ -72,3 +72,9 @@ Choices made in this project, why, and what else was considered.
   assuming it shifts every group equally. Part C keeps the main model, since
   batch only adds variation, which makes it harder, not easier, for a gene to
   count as stable.
+
+- **The strict set builds on the permissive set.** A gene passes as strictly
+  invariant if it has low variability between animals, no detected change with
+  age, and is shown by the equivalence test to change by less than the bound.
+  Requiring all three fits the aim of finding candidate reference genes, which
+  must be both unchanged with age and consistent between animals.
