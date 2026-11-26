@@ -1,0 +1,17 @@
+# Settings for the analysis. Change values here, not in the scripts.
+
+data:
+  raw_file: "data/raw/parabiosis_sce.rds"
+
+genes:
+  gonzalez: ["Fis1", "Tomm22", "Psmd4", "Rer1", "Srp14",
+             "Rexo2", "Brk1", "Gemin7", "1110004F10Rik"]  # González et al., Table 1
+  controls: ["Gpnmb", "Asxl3"]                            # Shavlakadze et al.
+
+analysis:
+  min_cells: 20                     # cells per animal for a cell type to be kept
+  sd_quantile: 0.25                 # "low variability" = lowest quarter of genes
+  lfc_bound: 0.25                   # equivalence bound, log2 scale (about ±19%)
+  fdr_cut: 0.05                     # for DE and adjusted equivalence p-values
+  bounds_test: [0.25, 0.50, 0.75]   # bounds for the sensitivity checks
+  
