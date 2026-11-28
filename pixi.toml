@@ -30,4 +30,5 @@ download = { cmd = "Rscript scripts/download_data.R", description = "Download th
 part-a = { cmd = "Rscript scripts/part_a.R", depends-on = ["download"], description = "Part A: age effect in the unpaired animals" }
 part-b = { cmd = "Rscript scripts/part_b.R", depends-on = ["part-a"], description = "Part B: what parabiosis changes" }
 part-c = { cmd = "Rscript scripts/part_c.R", depends-on = ["part-b"], description = "Part C: genes stable across all six groups" }
-reproduce = [{ task = "part-c" }]
+report = { cmd = "quarto render reports/parabiosis-report.qmd", depends-on = ["part-c"], description = "Render the Quarto report" }
+reproduce = [{ task = "report" }]

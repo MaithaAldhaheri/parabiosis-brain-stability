@@ -1,0 +1,330 @@
+---
+title: "Gene stability in the aging and parabiosed mouse brain"
+author: "Maitha Aldhaheri"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+bibliography: references.bib
+---
+
+```{r}
+#| label: setup
+cfg     <- yaml::read_yaml("config/config.yaml")
+par     <- cfg$analysis
+samples <- read.delim("metadata/samples.tsv")
+part_a  <- readRDS("results/part_a/part_a.rds")
+part_b  <- readRDS("results/part_b/part_b.rds")
+part_c  <- readRDS("results/part_c/part_c.rds")
+
+pct <- function(b) round((2^b - 1) * 100)   # log2 bound -> percent change
+```
+
+## Background
+
+Studies of the aging transcriptome usually look for genes that change with
+age. However, genes that do not change are also useful as they can be candidate reference
+genes for normalizing gene expression measurements in aging studies
+[@gonzalez2025]. This report asks which genes keep stable expression in the
+mouse brain across age. It additionally asks whether they stay stable under parabiosis, a
+surgery that joins two mice so they share blood.
+
+The data are single-cell RNA-seq of the mouse brain from
+@ximerakis2023: `r format(sum(samples$n_cells), big.mark = ",")` cells from
+`r nrow(samples)` animals in six groups (@tbl-groups). The young and old
+unpaired animals come from the lab's earlier aging study [@ximerakis2019] and
+were processed again with the parabiosis animals.
+
+```{r}
+#| label: tbl-groups
+#| tbl-cap: "Animals per group. First letter: the animal's age; second letter: its partner's age (X = not paired)."
+grp_tab <- aggregate(cbind(animals = 1, cells = n_cells) ~ group + age + partner,
+                     data = samples, FUN = sum)
+knitr::kable(grp_tab[match(c("YX", "OX", "YY", "OO", "YO", "OY"), grp_tab$group), ],
+             row.names = FALSE, format.args = list(big.mark = ","))
+```
+
+The analysis is divided into three main parts. Part A compares young and old unpaired animals to test the effects of age only. 
+Part B tests what parabiosis changes. Part C tests which genes
+stay stable across all six groups at once, so under aging, surgery, and parabiosis.
+
+## Methods
+
+**Pseudobulk.** Counts were summed per animal and cell type, so the animal,
+not the cell, is the unit of replication. A cell type was kept only if every
+animal contributed at least `r par$min_cells` cells. Genes were filtered with
+edgeR's `filterByExpr` in each cell type [@robinson2010].
+
+**Differential expression.** Changes between groups were tested with the
+edgeR quasi-likelihood F-test [@robinson2010], with Benjamini–Hochberg
+adjustment [@benjamini1995] and a false discovery rate (FDR) cutoff of
+`r par$fdr_cut`.
+
+**Invariant genes.** The filters adapt those of @gonzalez2025, and the lists can be summarized as three main ones:
+
+- *Permissive:* low variability between animals where the standard deviation of
+  logCPM is in the lowest `r par$sd_quantile * 100`% of genes and there is no detected
+  change (FDR above `r par$fdr_cut`).
+- *Strict:* same conditions as the permissive set with a stricter equivalence test (two one-sided
+  tests, TOST [@schuirmann1987]) requiring change by less than ±`r pct(par$lfc_bound)`%
+  (a bound of `r par$lfc_bound` on the log2 scale). TOST used limma-voom fits
+  [@law2014; @ritchie2015], with Benjamini–Hochberg adjustment.
+- *Reference-gene candidates:* same conditions as the permissive set and additionally well expressed (mean logCPM
+  above the average gene in that cell type) which is the fourth González et al. filter.
+
+A gene counts as invariant "in all cell types" if it passes in every kept
+cell type. The reasoning behind each choice is recorded in
+`docs/decisions.md`.
+
+**Batch.** The young and old unpaired animals were never processed in the
+same batch, so Part A cannot separate age from batch. Parts B and C were also
+fitted with batch in the model as a check. This is possible because the
+parabiosis groups span the batches.
+
+## Results
+
+### Part A: age
+
+```{r}
+#| label: part-a-data
+a_inv  <- read.delim("results/part_a/invariant_counts.tsv")
+a_de   <- read.delim("results/part_a/de_counts.tsv")
+a_gfdr <- as.matrix(read.delim("results/part_a/gonzalez_fdr.tsv", row.names = 1))
+a_geq  <- as.matrix(read.delim("results/part_a/gonzalez_equiv_q.tsv", row.names = 1))
+g_in_a <- intersect(cfg$genes$gonzalez, part_a$permissive_all_u)
+
+# Text pieces for the González paragraph
+gz_names <- paste0("*", cfg$genes$gonzalez, "*", collapse = ", ")
+eq_pass  <- which(a_geq < par$fdr_cut, arr.ind = TRUE)
+eq_names <- paste0("*", rownames(a_geq)[eq_pass[, 1]], "* (",
+                   colnames(a_geq)[eq_pass[, 2]], ")", collapse = ", ")
+n_sig    <- sum(a_gfdr < par$fdr_cut, na.rm = TRUE)
+sig_text <- if (n_sig == 0) "None of them changed" else paste(n_sig, "gene–cell type pairs changed")
+perm_text <- if (length(g_in_a) == 0) {
+  "None of them was"
+} else if (length(g_in_a) == 1) {
+  paste0("Only *", g_in_a, "* was")
+} else {
+  paste0("Only *", paste(g_in_a, collapse = "*, *"), "* were")
+}
+```
+
+`r length(part_a$keep_u)` cell types had enough cells in all 16 unpaired
+animals (@tbl-part-a). `r format(length(part_a$var_u), big.mark = ",")` genes
+changed with age in at least one cell type, most of them in
+`r a_de$cell_type[which.max(a_de$edgeR)]` (`r max(a_de$edgeR)` genes); GABA
+neurons had `r a_de$edgeR[a_de$cell_type == "GABA"]`. limma-voom and edgeR
+found largely the same genes (`r sum(a_de$shared)` shared of
+`r sum(a_de$edgeR)` edgeR calls across cell types).
+
+```{r}
+#| label: tbl-part-a
+#| tbl-cap: !expr 'paste0("Part A per cell type: genes tested, genes changing with age (edgeR, FDR < ", par$fdr_cut, "), and invariant genes with permissive and strict filters.")'
+knitr::kable(data.frame(cell_type    = a_inv$cell_type,
+                        genes_tested = a_inv$n_tested,
+                        age_genes    = a_de$edgeR,
+                        permissive   = a_inv$permissive,
+                        strict       = a_inv$strict),
+             format.args = list(big.mark = ","))
+```
+
+`r length(part_a$permissive_all_u)` genes were invariant with permissive
+filters in all cell types, and `r length(part_a$strict_all_u)` with strict
+filters. With `r sum(samples$group == "YX")` animals per group, the
+equivalence test could not confirm changes smaller than
+±`r pct(par$lfc_bound)`% in any gene across all cell types. At wider bounds of 
+±`r pct(part_a$sens_bound$bound[2])`%,
+`r part_a$sens_bound$all_cell_types[2]` genes passed 
+(@fig-bound, which also shows Part C).
+`r length(part_a$reference_all_u)` of the permissive genes were also well
+expressed in every cell type (reference-gene candidates).
+
+```{r}
+#| label: fig-bound
+#| fig-cap: "How the strict set depends on the equivalence bound. Number of genes that pass the strict filters in all cell types, for Part A (age only) and Part C (all six groups)."
+#| fig-alt: "Line chart with the equivalence bound as percent change on the x axis and the number of strict genes in all cell types on the y axis. Both lines start at zero at the narrowest bound and rise at wider bounds; the Part C line rises more slowly at the middle bound than the Part A line."
+sa <- part_a$sens_bound; sc <- part_c$sens_bound
+plot(pct(sa$bound), sa$all_cell_types, type = "b", pch = 19,
+     ylim = c(0, max(sa$all_cell_types, sc$all_cell_types)), xaxt = "n",
+     xlab = "Equivalence bound (± % change)",
+     ylab = "Strict genes in all cell types")
+axis(1, at = pct(sa$bound))
+lines(pct(sc$bound), sc$all_cell_types, type = "b", pch = 17, lty = 2)
+legend("topleft", c("Part A (age)", "Part C (all six groups)"),
+       pch = c(19, 17), lty = c(1, 2), bty = "n")
+```
+
+@gonzalez2025 identified nine age-invariant genes: `r gz_names`.
+`r sig_text` significantly with age in any cell type here
+(`r n_sig` of `r sum(!is.na(a_gfdr))` gene–cell type pairs). The
+equivalence test confirmed stability in only `r nrow(eq_pass)` pairs:
+`r eq_names`. `r perm_text` invariant with permissive filters in every cell
+type. @fig-sd shows how much each of the nine genes varies between animals,
+compared with all other tested genes in the same cell type.
+
+```{r}
+#| label: fig-sd
+#| fig-cap: "Between-animal variability in Part A. Box plots show the SD of logCPM for all tested genes in each cell type; dots are the nine González et al. genes; the dashed line in each box marks the low-variability cutoff (lowest quarter of genes)."
+#| fig-alt: "Box plots of the standard deviation of logCPM across the 16 unpaired animals for every tested gene, one box per cell type, with a dashed line marking each cell type's low-variability cutoff. Black dots show the nine González et al. genes; in most cell types most dots lie near or below the cutoff, in the lower part of each box."
+sd_u <- part_a$sd_u
+boxplot(sd_u, outline = FALSE, las = 2, col = "grey90",
+        ylab = "SD of logCPM across animals")
+for (i in seq_along(sd_u)) {
+  cut <- quantile(sd_u[[i]], par$sd_quantile)
+  segments(i - 0.4, cut, i + 0.4, cut, lty = 2)
+  s <- sd_u[[i]][intersect(cfg$genes$gonzalez, names(sd_u[[i]]))]
+  points(rep(i, length(s)), s, pch = 19, cex = 0.7)
+}
+```
+
+The known age genes *Gpnmb* and *Asxl3* [@shavlakadze2026] changed little
+between young and old animals here (largest difference
+`r round(max(abs(read.delim("results/part_a/control_genes.tsv")$diff)), 2)`
+on the log2 scale), so they are a weak positive control in this dataset.
+
+### Part B: parabiosis
+
+```{r}
+#| label: part-b-data
+de_genes <- read.delim("results/part_b/de_genes.tsv")
+n_genes  <- function(cn) length(unique(de_genes$gene[de_genes$contrast == cn]))
+overlap  <- part_b$overlap
+age_vs_a <- read.delim("results/part_b/age_genes_vs_part_a.tsv")
+```
+
+A young partner changed the expression of `r n_genes("young_partner")` genes in old animals,
+while an old partner changed `r n_genes("old_partner")` genes in young
+animals (@tbl-part-b). Surgery alone changed the expression of `r n_genes("surgery_young")`
+genes in young animals. In old animals the surgery comparison (OO vs OX)
+gave `r n_genes("surgery_old")` genes, but these two groups share no batch.
+
+```{r}
+#| label: tbl-part-b
+#| tbl-cap: !expr 'paste0("Part B: significant genes (FDR < ", par$fdr_cut, ") per cell type and comparison, without batch in the model. RJV and AGA are the rejuvenation and aging-acceleration contrasts as defined by Ximerakis et al. (2023).")'
+knitr::kable(part_b$de_counts)
+```
+
+With batch in the model, most of these results shrank (@fig-batch). The
+old-animal surgery effect fell from `r overlap["surgery_old", "no_batch"]` to
+`r overlap["surgery_old", "with_batch"]` genes, so it was mostly batch. The
+young-partner effect fell from `r overlap["young_partner", "no_batch"]` to
+`r overlap["young_partner", "with_batch"]` genes, with only
+`r overlap["young_partner", "both"]` found in both models, so which genes
+respond to a young partner depends on how batch is handled. The age effect
+held up better: `r age_vs_a$both` of Part A's
+`r format(age_vs_a$part_a, big.mark = ",")` age genes were still age genes
+after batch adjustment.
+
+```{r}
+#| label: fig-batch
+#| fig-cap: "Effect of adjusting for batch. Number of significant genes (in at least one cell type) for each comparison without batch (dark) and with batch in the model (light)."
+#| fig-alt: "Paired bar chart with one pair of bars per comparison: age, surgery in young and old animals, young and old partner, RJV and AGA. The light bars (with batch) are lower than the dark bars (without batch) for most comparisons, with the largest drop for surgery in old animals."
+old_par <- graphics::par(mar = c(8, 4, 1, 1))   # more room for the labels
+barplot(t(overlap[, c("no_batch", "with_batch")]), beside = TRUE, las = 2,
+        col = c("grey30", "grey75"), ylab = "Significant genes",
+        legend.text = c("without batch", "with batch"),
+        args.legend = list(x = "topright", bty = "n"))
+graphics::par(old_par)
+```
+
+Using the paper's own contrast definitions, this pipeline found
+`r n_genes("RJV")` rejuvenation (RJV) genes and `r n_genes("AGA")`
+aging-acceleration (AGA) genes, against 442 and 155 reported by
+@ximerakis2023 with a different pipeline. Per cell type, RJV counts closely
+follow the age counts (@tbl-part-b), as expected from its definition:
+(OY−OX)−(OO−YX) equals the partner effect minus the age effect.
+
+### Part C: stability across all six groups
+
+```{r}
+#| label: part-c-data
+c_any   <- read.delim("results/part_c/any_change_counts.tsv")
+c_inv   <- read.delim("results/part_c/invariant_counts.tsv")
+c_gz    <- read.delim("results/part_c/gonzalez_in_sets.tsv")
+compare <- read.delim("results/part_c/part_a_vs_part_c.tsv")
+both    <- compare$gene[compare$in_part_a & compare$in_part_c]
+cand    <- sort(compare$gene[compare$reference_candidate])
+gz_perm_c <- c_gz$gene[c_gz$permissive_all]
+gz_perm_c_text <- if (length(gz_perm_c) == 0) "none" else
+  paste0("*", gz_perm_c, "*", collapse = ", ")
+gz_cand <- intersect(cfg$genes$gonzalez, cand)
+gz_cand_text <- if (length(gz_cand) == 0) {
+  "None of the nine González genes is among them."
+} else {
+  paste0("Of the nine González genes, ", length(gz_cand), " are among them: ",
+         paste0("*", gz_cand, "*", collapse = ", "), ".")
+}
+```
+
+Across all `r nrow(samples)` animals, `r length(part_c$keep_p)` cell types
+were kept (@tbl-part-c). `r length(part_c$permissive_all_g)` genes were
+invariant with permissive filters in all cell types and
+`r length(part_c$strict_all_g)` with strict filters. At wider equivalence
+bounds, `r part_c$sens_bound$all_cell_types[2]` genes passed at
+±`r pct(part_c$sens_bound$bound[2])`% and
+`r part_c$sens_bound$all_cell_types[3]` at
+±`r pct(part_c$sens_bound$bound[3])`% (@fig-bound). Of the nine González
+genes, `r length(gz_perm_c)` were invariant with permissive filters in all
+cell types: `r gz_perm_c_text`.
+
+```{r}
+#| label: tbl-part-c
+#| tbl-cap: "Part C per cell type: genes where at least one group differs, and invariant genes with permissive and strict filters."
+knitr::kable(data.frame(cell_type         = c_any$cell_type,
+                        genes_tested      = c_any$n_tested,
+                        any_group_differs = c_any$any_group_differs,
+                        permissive        = c_inv$permissive,
+                        strict            = c_inv$strict),
+             format.args = list(big.mark = ","))
+```
+
+`r length(both)` genes were invariant with permissive filters in both Part A
+and Part C, as they did not change with age, and did not change with surgery
+or a partner of either age. `r length(cand)` of them were also well expressed
+in every cell type in both parts. `r gz_cand_text` These are the strongest
+reference-gene candidates from this analysis:
+
+`r paste0("*", cand, "*", collapse = ", ")`.
+
+## Limitations
+
+- **Batch.** Age and batch cannot be separated in the unpaired animals, so
+  Part A's age effects are age-associated rather than shown to be caused by
+  age. The batch-adjusted check assumes batch shifts every group equally.
+- **Paired animals.** Animals in a parabiotic pair share blood, and the
+  animals of an isochronic pair sit in the same group, but the models treat
+  all animals as independent. This may make Part B results look more certain
+  than they are.
+- **Power.** With 7–11 animals per group, the equivalence test cannot
+  confirm stability within ±`r pct(par$lfc_bound)`%. Absence of a detected
+  change is weaker evidence than a passed equivalence test.
+- **Two ages.** @gonzalez2025 tested correlation with age across the
+  lifespan; this dataset has only young and old animals, so changes in
+  middle age cannot be seen.
+- **Different gene sets.** Parts A and C filter genes separately, so a gene
+  can only be invariant in both if it passed the expression filter in both.
+
+## Software versions
+
+```{r}
+#| label: versions
+pkgs <- c("edgeR", "limma", "SingleCellExperiment", "scuttle")
+knitr::kable(data.frame(
+  software = c("R", pkgs),
+  version  = c(paste(R.version$major, R.version$minor, sep = "."),
+               sapply(pkgs, function(p) as.character(packageVersion(p))))),
+  row.names = FALSE)
+```
+
+Exact versions of every package are recorded in `pixi.lock`.
+
+## References
+
+::: {#refs}
+:::
