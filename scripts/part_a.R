@@ -1,8 +1,8 @@
 # Part A: age effect in the unpaired animals (8 young YX, 8 old OX).
 #
 # Input:  data/raw/parabiosis_sce.rds, config/config.yaml
-# Output: results/part_a/  (tables as .tsv; everything in part_a.rds)
-#
+# Output: data/processed/pseudobulk_unpaired.rds
+#         results/part_a/  (tables as .tsv; everything in part_a.rds)
 # Run from the project folder: pixi run part-a
 
 suppressPackageStartupMessages({
@@ -84,7 +84,7 @@ save_tsv(ct_u[order(-ct_u$total_cells), ], "cell_types")
 message("Part A: ", length(keep_u), " cell types kept: ", paste(keep_u, collapse = " "))
 
 
-## 3. Pseudobulk and normalisation --------------------------------------
+## 3. Pseudobulk and normalization --------------------------------------
 
 # Sum counts per animal and cell type. The replicate is the animal, not
 # the cell: cells from one mouse are not independent.
@@ -110,6 +110,8 @@ names(pbu_list) <- keep_u
 # Genes that pass the expression filter in every kept cell type
 common_u <- Reduce(intersect, lapply(pbu_list, function(x) rownames(x$dge)))
 
+# Save the pseudobulk objects for later use
+saveRDS(pbu_list, "data/processed/pseudobulk_unpaired.rds")
 
 ## 4. Variability between animals ---------------------------------------
 
