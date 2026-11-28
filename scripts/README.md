@@ -6,7 +6,7 @@ folder, so it uses the project's environment and relative paths:
 | Script | Task | What it does |
 |--------|------|--------------|
 | `download_data.R` | `pixi run download` | Downloads the raw data, checks its SHA-256, makes it read-only |
-| `part_a.R` | `pixi run part-a` | Part A: age effect in the unpaired animals → `results/part_a/` |
+| `part_a.R` | `pixi run part-a` | Part A: age effect in the unpaired animals → `data/processed/pseudobulk_unpaired.rds`, `results/part_a/` |
 
 `pixi run reproduce` runs all steps in order. Settings come from
 `config/config.yaml`.
