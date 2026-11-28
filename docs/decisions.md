@@ -1,7 +1,6 @@
 # Decision log
 
 Choices made in this project, why, and what else was considered.
-"Open" means not yet decided.
 
 ## Scope
 
@@ -58,7 +57,8 @@ Choices made in this project, why, and what else was considered.
   genes are actually age-invariant, and not that a change was too small to
   detect. Two one-sided tests (TOST) were used for this: one checks that the
   change with age is above −19% and the other that it is below +19%, a bound of
-  0.25 on the log2 scale (2^0.25 ≈ 1.19). A gene passes only if both are shown.  The equivalence p-values are BH-adjusted, like the DE results. With 8
+  0.25 on the log2 scale (2^0.25 ≈ 1.19). A gene passes only if both are shown. 
+  The equivalence p-values are BH-adjusted, like the DE results. With 8
   animals per group almost no gene passes at ±19%, so the data cannot confirm
   stability at that level; bounds of 0.5 (±41%) and 0.75 (±68%) are reported
   as a sensitivity check.
@@ -78,3 +78,16 @@ Choices made in this project, why, and what else was considered.
   age, and is shown by the equivalence test to change by less than the bound.
   Requiring all three fits the aim of finding candidate reference genes, which
   must be both unchanged with age and consistent between animals.
+
+- **Parabiosis contrasts: young-partner and old-partner effects are the main
+  result; the paper's RJV/AGA are reported for comparison only.** Part B also
+  computes RJV = (OY−OX)−(OO−YX) and AGA = (YO−YX)−(YY−OX) exactly as the paper
+  defines them, so the gene counts can be compared with the paper's 442 and
+  155. RJV equals (OY−OO)−(OX−YX), the partner effect minus the age effect, so
+  it is large for any gene that changes with age.
+
+- **Paired animals are a limitation.** Animal IDs and batches suggest
+  which animals were joined (for example `OO1L`/`OO1R`, `YO1X`/`OY1X`), but the paper
+  does not define the IDs. Animals in an isochronic pair share blood and sit in
+  the same group, so they are not fully independent; the models treat them as
+  independent, which may make Part B results look more certain than they are.
