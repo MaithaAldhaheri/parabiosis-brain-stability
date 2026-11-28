@@ -29,4 +29,5 @@ download = { cmd = "Rscript scripts/download_data.R", description = "Download th
 # More steps are added as the analysis scripts are written.
 part-a = { cmd = "Rscript scripts/part_a.R", depends-on = ["download"], description = "Part A: age effect in the unpaired animals" }
 part-b = { cmd = "Rscript scripts/part_b.R", depends-on = ["part-a"], description = "Part B: what parabiosis changes" }
-reproduce = [{ task = "part-b" }]
+part-c = { cmd = "Rscript scripts/part_c.R", depends-on = ["part-b"], description = "Part C: genes stable across all six groups" }
+reproduce = [{ task = "part-c" }]
