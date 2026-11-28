@@ -40,11 +40,13 @@ Choices made in this project, why, and what else was considered.
 ## Analysis
 
 - **Variability is measured as the SD of logCPM.** The analysis in this project
-  mostly follows González et al. and the filters they defined for finding
-  age-invariant genes. Initially, this analysis followed their CV filter (SD
-  divided by the mean) by keeping genes with a logCPM CV below 20%. That does
-  not work on a log scale, because logCPM is already a relative scale (an SD of
-  0.2 means about 15% variation between animals at any expression level), and
+  adapts the filters González et al. defined for finding age-invariant genes.
+  Initially, this analysis followed their CV filter (SD divided by the mean),
+  which they compute on log2 expression, by keeping genes with a logCPM CV
+  below 20%. On the pseudobulk data here, 96–100% of genes pass that cutoff in
+  every Part A cell type, so it does not select for low variability. A CV on
+  log values is also biased as logCPM is already a relative scale (an SD of 0.2
+  means about 15% variation between animals at any expression level), and
   dividing by the mean of logCPM penalises low expression a second time. Two
   genes with the same SD of 0.2 but mean logCPM 2 and 10 get CVs of 10% and 2%,
   so the highly expressed gene looks five times more stable when it is not.
@@ -78,6 +80,19 @@ Choices made in this project, why, and what else was considered.
   age, and is shown by the equivalence test to change by less than the bound.
   Requiring all three fits the aim of finding candidate reference genes, which
   must be both unchanged with age and consistent between animals.
+
+- **Reference-gene candidates use González et al.'s expression filter.** A
+  gene is well expressed if its mean logCPM is above the mean of all tested
+  genes in that cell type, which is their filter 4. González et al. require
+  this so that a reference gene can be measured reliably, for example by
+  RT-qPCR. The filter is not part of the invariant sets, which only ask whether
+  a gene changes. Instead, it marks which invariant genes could be used as
+  reference genes. Their other filters are not used. The requirement that a
+  gene is expressed in every sample is replaced by filterByExpr. Outlier
+  samples matter less here because cells are summed per animal. Their test for
+  correlation with age needs samples across the lifespan, while this dataset
+  has only two ages. Their validation in a second dataset is not possible
+  because there is no second dataset.
 
 - **Parabiosis contrasts: young-partner and old-partner effects are the main
   result; the paper's RJV/AGA are reported for comparison only.** Part B also
