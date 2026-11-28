@@ -1,0 +1,54 @@
+---
+title: "Gene stability in the aging and parabiosed mouse brain"
+author: "Maitha Aldhaheri"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: true
+    code-tools: true
+execute:
+  warning: false
+  message: false
+bibliography: references.bib
+---
+
+```{r}
+#| label: setup
+part_a <- readRDS("results/part_a/part_a.rds")
+part_b <- readRDS("results/part_b/part_b.rds")
+part_c <- readRDS("results/part_c/part_c.rds")
+```
+
+## Background
+
+## Methods
+
+## Results
+
+### Part A: age
+
+### Part B: parabiosis
+
+### Part C: stability across all six groups
+
+## Limitations
+
+## Software versions
+
+```{r}
+#| label: versions
+pkgs <- c("edgeR", "limma", "SingleCellExperiment", "scuttle")
+knitr::kable(data.frame(
+  software = c("R", pkgs),
+  version  = c(paste(R.version$major, R.version$minor, sep = "."),
+               sapply(pkgs, function(p) as.character(packageVersion(p))))))
+```
+
+Exact versions of every package are recorded in `pixi.lock`.
+
+## References
+
+::: {#refs}
+:::
