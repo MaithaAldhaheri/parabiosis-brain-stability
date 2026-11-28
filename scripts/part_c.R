@@ -67,6 +67,7 @@ con_vs_yx <- makeContrasts(OX_vs_YX = OX - YX, YY_vs_YX = YY - YX,
 message("Part C: loading data")
 pbp_list <- readRDS("data/processed/pseudobulk_all_animals.rds")
 part_a   <- readRDS("results/part_a/part_a.rds")
+stopifnot(!is.null(part_a$permissive_all_u), !is.null(part_a$reference_all_u))
 keep_p   <- names(pbp_list)
 
 # Genes that pass the expression filter in every kept cell type
@@ -167,14 +168,21 @@ save_tsv(data.frame(cell_type  = keep_p,
          "invariant_counts")
 save_tsv(data.frame(gene = permissive_all_g), "permissive_all_cell_types")
 
+# FILTER (expression, González et al. filter 4): a gene is well expressed
+# if its mean logCPM is above the mean of all tested genes in that cell type.
+# Not part of the invariant sets; used to pick reference-gene candidates.
+mean_g <- lapply(pbp_list, function(x) rowMeans(x$logcpm))
+well_g <- lapply(mean_g, function(m) names(m)[m > mean(m)])
+
 # One row per gene and cell type: the values behind each filter, and
 # whether the gene is in the permissive and strict sets
 gene_tab <- do.call(rbind, lapply(keep_p, function(ct) {
   g <- intersect(names(sd_g[[ct]]), common_p)
   data.frame(cell_type      = rep(ct, length(g)),
              gene           = g,
+             mean_logcpm    = mean_g[[ct]][g],
+             well_expressed = g %in% well_g[[ct]],
              sd             = sd_g[[ct]][g],
-             sd_percentile  = (100 * (rank(sd_g[[ct]], ties.method = "min") - 1) / length(sd_g[[ct]]))[g],
              any_change_fdr = any_change[[ct]][g, "FDR"],
              max_equiv_q    = apply(tost_g[[ct]][g, , drop = FALSE], 1, max),
              permissive     = g %in% invariant_g[[ct]],
@@ -182,6 +190,11 @@ gene_tab <- do.call(rbind, lapply(keep_p, function(ct) {
              row.names = NULL)
 }))
 save_tsv(gene_tab, "invariant_genes")
+
+# Reference-gene candidates: invariant with permissive filters AND well
+# expressed, in every cell type
+reference_all_g <- intersect(permissive_all_g, Reduce(intersect, well_g))
+save_tsv(data.frame(gene = reference_all_g), "reference_candidates")
 
 # The González genes in each set
 save_tsv(data.frame(gene               = gonzalez_genes,
@@ -198,6 +211,8 @@ stable_both <- intersect(part_a$permissive_all_u, permissive_all_g)
 compare_tab <- data.frame(gene = union(part_a$permissive_all_u, permissive_all_g))
 compare_tab$in_part_a <- compare_tab$gene %in% part_a$permissive_all_u
 compare_tab$in_part_c <- compare_tab$gene %in% permissive_all_g
+compare_tab$reference_candidate <- compare_tab$gene %in%
+  intersect(part_a$reference_all_u, reference_all_g)
 both_first <- order(!(compare_tab$in_part_a & compare_tab$in_part_c), compare_tab$gene)
 save_tsv(compare_tab[both_first, ], "part_a_vs_part_c")
 
@@ -223,5 +238,7 @@ saveRDS(list(keep_p = keep_p, common_p = common_p, sd_g = sd_g,
 
 message("Part C done: ",
         length(permissive_all_g), " genes invariant with permissive filters, ",
-        length(strict_all_g), " with stricter filters (in all cell types); ",
-        length(stable_both), " genes invariant in both Part A and Part C")
+        length(strict_all_g), " with stricter filters, ",
+        length(reference_all_g), " reference-gene candidates (in all cell types); ",
+        length(stable_both), " genes invariant in both Part A and Part C, ",
+        sum(compare_tab$reference_candidate), " of them reference-gene candidates in both")

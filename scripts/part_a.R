@@ -229,20 +229,33 @@ save_tsv(data.frame(gene = permissive_all_u), "permissive_all_cell_types")
 save_tsv(gonzalez_table(invariant_u, function(x) gonzalez_genes %in% x),
          "gonzalez_in_permissive", "gene")
 
+# FILTER (expression, González et al. filter 4): a gene is well expressed
+# if its mean logCPM is above the mean of all tested genes in that cell type.
+# Not part of the invariant sets; used to pick reference-gene candidates.
+mean_u <- lapply(pbu_list, function(x) rowMeans(x$logcpm))
+well_u <- lapply(mean_u, function(m) names(m)[m > mean(m)])
+
 # One row per gene and cell type: the values behind each filter, and
 # whether the gene is in the permissive and strict sets
 gene_tab <- do.call(rbind, lapply(keep_u, function(ct) {
   g <- intersect(names(sd_u[[ct]]), common_u)
-  data.frame(cell_type  = rep(ct, length(g)),
-             gene       = g,
-             sd         = sd_u[[ct]][g],
-             age_fdr    = qlf_u[[ct]][g, "FDR"],
-             equiv_q    = tost_u[[ct]][g, "q_equiv"],
-             permissive = g %in% invariant_u[[ct]],
-             strict     = g %in% invariant_tost_u[[ct]],
+  data.frame(cell_type      = rep(ct, length(g)),
+             gene           = g,
+             mean_logcpm    = mean_u[[ct]][g],
+             well_expressed = g %in% well_u[[ct]],
+             sd             = sd_u[[ct]][g],
+             age_fdr        = qlf_u[[ct]][g, "FDR"],
+             equiv_q        = tost_u[[ct]][g, "q_equiv"],
+             permissive     = g %in% invariant_u[[ct]],
+             strict         = g %in% invariant_tost_u[[ct]],
              row.names = NULL)
 }))
 save_tsv(gene_tab, "invariant_genes")
+
+# Reference-gene candidates: invariant with permissive filters AND well
+# expressed, in every cell type
+reference_all_u <- intersect(permissive_all_u, Reduce(intersect, well_u))
+save_tsv(data.frame(gene = reference_all_u), "reference_candidates")
 
 ## 8. Sensitivity: equivalence bound ------------------------------------
 
@@ -268,10 +281,12 @@ saveRDS(list(keep_u = keep_u, common_u = common_u,
              qlf_u = qlf_u, tost_u = tost_u, sd_u = sd_u,
              invariant_u = invariant_u, invariant_tost_u = invariant_tost_u,
              permissive_all_u = permissive_all_u, strict_all_u = strict_all_u,
+             reference_all_u = reference_all_u,
              var_u = var_u, sens_bound = sens_bound),
         file.path(out_dir, "part_a.rds"))
 
 message("Part A done: ",
         length(var_u), " genes changing with age (in at least one cell type), ",
         length(permissive_all_u), " genes invariant with permissive filters, ",
-        length(strict_all_u), " genes invariant with stricter filters (in all cell types)")
+        length(strict_all_u), " genes invariant with stricter filters, ",
+        length(reference_all_u), " reference-gene candidates (in all cell types)")
