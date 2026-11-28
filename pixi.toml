@@ -28,4 +28,5 @@ download = { cmd = "Rscript scripts/download_data.R", description = "Download th
 # `reproduce` must rebuild every result from the raw data with one command.
 # More steps are added as the analysis scripts are written.
 part-a = { cmd = "Rscript scripts/part_a.R", depends-on = ["download"], description = "Part A: age effect in the unpaired animals" }
-reproduce = [{ task = "part-a" }]
+part-b = { cmd = "Rscript scripts/part_b.R", depends-on = ["part-a"], description = "Part B: what parabiosis changes" }
+reproduce = [{ task = "part-b" }]
