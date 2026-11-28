@@ -229,6 +229,20 @@ save_tsv(data.frame(gene = permissive_all_u), "permissive_all_cell_types")
 save_tsv(gonzalez_table(invariant_u, function(x) gonzalez_genes %in% x),
          "gonzalez_in_permissive", "gene")
 
+# One row per gene and cell type: the values behind each filter, and
+# whether the gene is in the permissive and strict sets
+gene_tab <- do.call(rbind, lapply(keep_u, function(ct) {
+  g <- intersect(names(sd_u[[ct]]), common_u)
+  data.frame(cell_type  = rep(ct, length(g)),
+             gene       = g,
+             sd         = sd_u[[ct]][g],
+             age_fdr    = qlf_u[[ct]][g, "FDR"],
+             equiv_q    = tost_u[[ct]][g, "q_equiv"],
+             permissive = g %in% invariant_u[[ct]],
+             strict     = g %in% invariant_tost_u[[ct]],
+             row.names = NULL)
+}))
+save_tsv(gene_tab, "invariant_genes")
 
 ## 8. Sensitivity: equivalence bound ------------------------------------
 
