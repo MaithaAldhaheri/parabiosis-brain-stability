@@ -1,0 +1,13 @@
+Name                               Version  Build                Size  Kind   Source
+bioconductor-edger                 4.10.7   r45h6cc0085_0    2.71 MiB  conda  https://conda.anaconda.org/bioconda
+bioconductor-limma                 3.68.5   r45h6cc0085_0    2.97 MiB  conda  https://conda.anaconda.org/bioconda
+bioconductor-mouseagingdata        1.6.0    r45hdfd78af_0   11.12 KiB  conda  https://conda.anaconda.org/bioconda
+bioconductor-scuttle               1.20.0   r45h97584a2_0  710.15 KiB  conda  https://conda.anaconda.org/bioconda
+bioconductor-singlecellexperiment  1.32.0   r45hdfd78af_0    1.07 MiB  conda  https://conda.anaconda.org/bioconda
+quarto                             1.11.9   h067315b_0      23.62 MiB  conda  https://conda.anaconda.org/conda-forge
+r-base                             4.5.3    h73f8cb9_6      26.69 MiB  conda  https://conda.anaconda.org/conda-forge
+r-digest                           0.6.39   r45hc1cd577_0  203.97 KiB  conda  https://conda.anaconda.org/conda-forge
+r-knitr                            1.52     r45hacb3a79_0  980.07 KiB  conda  https://conda.anaconda.org/conda-forge
+r-rmarkdown                        2.32     r45hacb3a79_0    1.99 MiB  conda  https://conda.anaconda.org/conda-forge
+r-statmod                          1.5.2    r45h95dfc9f_0  316.25 KiB  conda  https://conda.anaconda.org/conda-forge
+r-yaml                             2.3.12   r45h6168396_0  108.10 KiB  conda  https://conda.anaconda.org/conda-forge
