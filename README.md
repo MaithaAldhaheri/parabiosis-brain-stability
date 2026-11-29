@@ -7,7 +7,7 @@ Author: Maitha Aldhaheri ([ORCID 0009-0002-4798-7482](https://orcid.org/0009-000
 Studies of the aging transcriptome usually look for genes that change with
 age. Genes that do not change are also useful as they are candidate reference
 genes for normalizing gene expression in aging studies. This report asks which 
-genes keep stable expression in themouse brain across age. It additionally asks 
+genes keep stable expression in the mouse brain across age. It additionally asks 
 whether they stay stable under parabiosis, a surgery that joins two mice so they
 share blood.
 
@@ -31,6 +31,9 @@ The results are written up in the Quarto report (`reports/parabiosis-report.qmd`
 ## Repository Contents
 
 - `scripts/`: the R scripts for the download and Parts A, B and C
+- `workflow/Snakefile`: the Snakemake workflow that runs every step
+- `containers/`: Dockerfile and Apptainer recipe
+- `envs/environment.yml`: conda export of the environment
 - `config/config.yaml`: all analysis settings and gene lists
 - `metadata/`: data source, checksum, sample table and data dictionary
 - `reports/`: the Quarto report and its references

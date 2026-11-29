@@ -42,7 +42,7 @@ One row per animal (50 animals). Tab-separated. Made once from the cell
 annotations (`colData`) of the raw file, with:
 
 ```bash
-pixi run Rscript -e '
+pixi run -e pipeline Rscript -e '
 suppressMessages(library(SingleCellExperiment))
 x  <- readRDS("data/raw/parabiosis_sce.rds")
 cd <- as.data.frame(colData(x))

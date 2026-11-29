@@ -83,9 +83,12 @@ cell type. The reasoning behind each choice is recorded in
 `docs/decisions.md`.
 
 **Batch.** The young and old unpaired animals were never processed in the
-same batch, so Part A cannot separate age from batch. Parts B and C were also
-fitted with batch in the model as a check. This is possible because the
-parabiosis groups span the batches.
+same batch, so Part A cannot separate age from batch. The main models for 
+Parts B and C leave batch out. As a check, Part B was
+fitted a second time with batch in the model, which is possible because the
+parabiosis groups span the batches. Part C keeps only the model without
+batch, since batch only adds variation and makes it harder, not easier, for
+a gene to count as stable.
 
 ## Results
 
