@@ -1,0 +1,19 @@
+name: pipeline
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- bioconductor-singlecellexperiment >=1.34.0,<2
+- bioconductor-scuttle >=1.22.0,<2
+- bioconductor-edger >=4.10.7,<5
+- bioconductor-limma >=3.68.5,<4
+- r-statmod >=1.5.2,<2
+- snakemake >=9.27.2,<10
+- graphviz >=14.1.2,<15
+- quarto >=1.9
+- r-base >=4.5.3,<4.6
+- r-knitr >=1.52,<2
+- r-rmarkdown >=2.32,<3
+- r-yaml >=2.3.12,<3
+- r-digest >=0.6.39,<0.7
