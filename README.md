@@ -41,8 +41,10 @@ See [`docs/structure.md`](docs/structure.md) for the full folder layout.
 
 ## Hardware Requirements
 
-- Linux or macOS (Intel or Apple silicon). On Windows, use WSL2 or the
-  container in `containers/`.
+- Linux or macOS (Intel or Apple silicon) to run the analysis. The base
+  environment (R and Quarto) also installs on Windows, but the Bioconductor
+  packages the analysis needs do not. On Windows, use WSL2 or the container in
+  `containers/`.
 - About 2.5 GB of disk: 1.8 GB for the software environment, 370 MB for the
   raw data, and under 100 MB for the outputs.
 - At least 8 GB of RAM (peak use is about 5 GB).
@@ -60,7 +62,9 @@ pixi install --locked   # builds the exact environment recorded in pixi.lock
 pixi run reproduce      # downloads the data and rebuilds every result and the report
 ```
 
-`pixi run reproduce` runs these steps in order; each can also be run on its own:
+`pixi run reproduce` runs the Snakemake workflow in `workflow/Snakefile`,
+which runs these steps in order. Each task can also be run on its own, and
+Snakemake first runs any earlier step whose output is missing:
 
 | Task | What it does |
 |------|--------------|
