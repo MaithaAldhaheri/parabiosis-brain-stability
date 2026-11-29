@@ -8,4 +8,4 @@ The Quarto report that turns the results into a document.
 | `references.bib` | References cited in the report |
 
 Render with `pixi run report`, which first runs any analysis step whose
-output is missing. The rendered `parabiosis-report.html` is rebuilt from the pixi tasks.
+output is missing. `pixi run report` rebuilds `parabiosis-report.html`.
