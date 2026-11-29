@@ -9,6 +9,13 @@ authors:
     email: "maitha.aldhaheri@mbzuai.ac.ae"
     orcid: "https://orcid.org/0009-0002-4798-7482"
 repository-code: "https://github.com/MaithaAldhaheri/parabiosis-brain-stability"
+identifiers:
+  - type: doi
+    value: "10.5072/zenodo.651552"
+    description: "Zenodo sandbox DOI for all versions (test record, not registered)"
+  - type: url
+    value: "https://sandbox.zenodo.org/records/651552"
+    description: "Zenodo sandbox record"
 license: MIT
 version: 1.0.0
 date-released: "2026-11-29"
