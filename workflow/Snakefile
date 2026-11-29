@@ -1,0 +1,74 @@
+# The whole analysis as a Snakemake workflow:
+# download -> Part A -> Part B -> Part C -> report.
+# Run from the project folder: pixi run reproduce
+
+configfile: "config/config.yaml"
+
+RAW = config["data"]["raw_file"]
+
+
+rule all:
+    default_target: True
+    input:
+        "reports/parabiosis-report.html",
+
+
+# No inputs: runs only when the raw file is missing, so the 367 MB
+# download is never repeated just because a metadata file was touched.
+rule download:
+    output:
+        RAW,
+    shell:
+        "Rscript scripts/download_data.R"
+
+
+rule part_a:
+    input:
+        "scripts/part_a.R",
+        "config/config.yaml",
+        RAW,
+    output:
+        "results/part_a/part_a.rds",
+        "data/processed/pseudobulk_unpaired.rds",
+    shell:
+        "Rscript scripts/part_a.R"
+
+
+rule part_b:
+    input:
+        "scripts/part_b.R",
+        "config/config.yaml",
+        RAW,
+        "results/part_a/part_a.rds",
+    output:
+        "results/part_b/part_b.rds",
+        "data/processed/pseudobulk_all_animals.rds",
+    shell:
+        "Rscript scripts/part_b.R"
+
+
+rule part_c:
+    input:
+        "scripts/part_c.R",
+        "config/config.yaml",
+        "data/processed/pseudobulk_all_animals.rds",
+        "results/part_a/part_a.rds",
+    output:
+        "results/part_c/part_c.rds",
+    shell:
+        "Rscript scripts/part_c.R"
+
+
+rule report:
+    input:
+        "reports/parabiosis-report.qmd",
+        "reports/references.bib",
+        "metadata/samples.tsv",
+        "config/config.yaml",
+        "results/part_a/part_a.rds",
+        "results/part_b/part_b.rds",
+        "results/part_c/part_c.rds",
+    output:
+        "reports/parabiosis-report.html",
+    shell:
+        "quarto render reports/parabiosis-report.qmd"

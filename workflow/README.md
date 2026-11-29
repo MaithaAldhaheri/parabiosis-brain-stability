@@ -1,8 +1,10 @@
 # workflow
 
-Pipelines that run the analysis steps in the right order:
+`Snakefile`: the whole analysis as a Snakemake workflow (download → Part A →
+Part B → Part C → report). Each rule runs one script from `scripts/`, or
+renders the report. Snakemake reruns a step only when its script,
+`config/config.yaml` or its input data has changed.
 
-- `Snakefile` (Snakemake, lesson 09)
-- `nextflow/main.nf` and `nextflow/nextflow.config` (Nextflow, lesson 10)
-
-Both are launched through Pixi, for example `pixi run snakemake --cores 4`.
+Run through Pixi from the project folder: `pixi run reproduce` for everything,
+or a single step with `pixi run part-a` and so on. The rule graph is in
+`docs/rulegraph.svg`.

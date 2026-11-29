@@ -19,17 +19,16 @@ Choices made in this project, why, and what else was considered.
 - **R.** The data is a Bioconductor `SingleCellExperiment` and the
   analysis uses edgeR and limma. 
 
-- **Linux and macOS only (`win-64` removed).** The bioconda R packages have no
-  Windows builds. Windows users can use WSL2 or the container.
-
-- **`run-post-link-scripts = "insecure"` in `.pixi/config.toml`.** The bioconda
-  package for MouseAgingData finishes installing through a post-link script,
-  which Pixi skips by default. Committed so the GitHub check runs it too.
+- **Two environments.** The default environment (R,
+  Quarto, knitr) installs on Linux, macOS and Windows. The `pipeline`
+  environment adds the Bioconductor packages and Snakemake, which have no
+  Windows builds, so it is limited to Linux and macOS. Windows users can run
+  the analysis through WSL2 or the container.
 
 ## Data
 
 - **Download the single file directly instead of through ExperimentHub's
-  cache.** `parabiosis10x()` loads one file (`MouseAgingData/parabiosis_sce.rds`).
+  cache, without the MouseAgingData package.** `parabiosis10x()` loads one file (`MouseAgingData/parabiosis_sce.rds`).
   Its direct address (`fetch/9550`) was looked up from ExperimentHub's own
   metadata for record `EH9484`. A direct download gives one visible file with
   one checksum, and no hidden cache that can break between package versions.
@@ -38,6 +37,18 @@ Choices made in this project, why, and what else was considered.
   checksum, so there is no provider value to check against.
 
 ## Analysis
+
+- **Thresholds were set before looking at the results.** At least 20 cells per
+  animal for a cell type, the lowest quarter of SDs for "low variability", an
+  equivalence bound of 0.25 on the log2 scale (about 19%) and FDR 0.05 were
+  kept from the original analysis and not tuned to the results. All are in
+  `config/config.yaml`, and the bound is also tested at 0.5 and 0.75.
+
+- **edgeR for differential expression, limma-voom for equivalence.** The
+  edgeR quasi-likelihood test gives the main DE results, as in Ximerakis et al.
+  (2023). The equivalence test needs a standard error for each gene's change,
+  which limma-voom provides, so it uses a limma-voom fit of the same data. The
+  two methods find largely the same age genes, which is checked in Part A.
 
 - **Variability is measured as the SD of logCPM.** The analysis in this project
   adapts the filters González et al. defined for finding age-invariant genes.
@@ -106,3 +117,12 @@ Choices made in this project, why, and what else was considered.
   does not define the IDs. Animals in an isochronic pair share blood and sit in
   the same group, so they are not fully independent; the models treat them as
   independent, which may make Part B results look more certain than they are.
+
+
+## Workflow
+
+- **Snakemake runs the workflow; Pixi tasks call Snakemake.** The steps were
+  first chained as Pixi tasks, then moved into `workflow/Snakefile`, which
+  reruns a step only when its script, settings or input data change. The task
+  names stayed the same, so the README instructions did not change. The
+  download rule has no inputs, so it runs only when the raw file is missing.

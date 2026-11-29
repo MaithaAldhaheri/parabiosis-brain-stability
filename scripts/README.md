@@ -1,7 +1,8 @@
 # scripts
 
-Analysis code (R). Run each script through its Pixi task from the project
-folder, so it uses the project's environment and relative paths:
+Analysis code (R). Each script is run by a rule in `workflow/Snakefile`; run
+it through its Pixi task from the project folder, which calls Snakemake in the
+project's `pipeline` environment:
 
 | Script | Task | What it does |
 |--------|------|--------------|

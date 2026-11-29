@@ -5,7 +5,7 @@ name = "parabiosis-brain-stability"
 description = "Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery and parabiosis partner age."
 authors = ["Maitha Aldhaheri <maitha.aldhaheri@mbzuai.ac.ae>"]
 channels = ["conda-forge", "bioconda"]
-platforms = ["linux-64", "osx-arm64", "osx-64"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
 version = "0.1.0"
 
 [dependencies]
@@ -14,21 +14,32 @@ r-base = ">=4.5.3,<4.6"
 r-knitr = ">=1.52,<2"
 r-rmarkdown = ">=2.32,<3"
 r-yaml = ">=2.3.12,<3"
-r-statmod = ">=1.5.2,<2"
-bioconductor-mouseagingdata = ">=1.6.0,<2"
-bioconductor-singlecellexperiment = ">=1.32.0,<2"
-bioconductor-scuttle = ">=1.20.0,<2"
-bioconductor-edger = ">=4.10.7,<5"
-bioconductor-limma = ">=3.68.5,<4"
 r-digest = ">=0.6.39,<0.7"
 
 [tasks]
 check = { cmd = "R --version && quarto --version", description = "Check that the tools work" }
-download = { cmd = "Rscript scripts/download_data.R", description = "Download the raw data and verify checksums" }
 # `reproduce` must rebuild every result from the raw data with one command.
 # More steps are added as the analysis scripts are written.
-part-a = { cmd = "Rscript scripts/part_a.R", depends-on = ["download"], description = "Part A: age effect in the unpaired animals" }
-part-b = { cmd = "Rscript scripts/part_b.R", depends-on = ["part-a"], description = "Part B: what parabiosis changes" }
-part-c = { cmd = "Rscript scripts/part_c.R", depends-on = ["part-b"], description = "Part C: genes stable across all six groups" }
-report = { cmd = "quarto render reports/parabiosis-report.qmd", depends-on = ["part-c"], description = "Render the Quarto report" }
-reproduce = [{ task = "report" }]
+
+[feature.pipeline]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[feature.pipeline.dependencies]
+bioconductor-singlecellexperiment = ">=1.34.0,<2"
+bioconductor-scuttle = ">=1.22.0,<2"
+bioconductor-edger = ">=4.10.7,<5"
+bioconductor-limma = ">=3.68.5,<4"
+r-statmod = ">=1.5.2,<2"
+snakemake = ">=9.27.2,<10"
+graphviz = ">=14.1.2,<15"
+
+[feature.pipeline.tasks]
+download = { cmd = "snakemake --cores 1 data/raw/parabiosis_sce.rds", description = "Download the raw data and verify checksums" }
+part-a = { cmd = "snakemake --cores 1 results/part_a/part_a.rds", description = "Part A: age effect in the unpaired animals" }
+part-b = { cmd = "snakemake --cores 1 results/part_b/part_b.rds", description = "Part B: what parabiosis changes" }
+part-c = { cmd = "snakemake --cores 1 results/part_c/part_c.rds", description = "Part C: genes stable across all six groups" }
+report = { cmd = "snakemake --cores 1 reports/parabiosis-report.html", description = "Render the Quarto report" }
+reproduce = { cmd = "snakemake --cores 1", description = "Rebuild all results and the report from raw data" }
+
+[environments]
+pipeline = ["pipeline"]
