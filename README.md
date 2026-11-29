@@ -163,6 +163,13 @@ registered, so use the record link instead of doi.org.
 Open an issue on this repository, or email Maitha Aldhaheri at
 maitha.aldhaheri@mbzuai.ac.ae.
 
+## Contributing
+
+Bug reports and suggestions are welcome as issues. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for how to contribute,
+[`CONTRIBUTORS.md`](CONTRIBUTORS.md) for who has contributed, and
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for the code of conduct.
+
 ## License
 
 Code: MIT, see `LICENSE`. Text (this README and the report): CC-BY-4.0.
