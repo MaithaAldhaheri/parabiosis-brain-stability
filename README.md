@@ -2,6 +2,8 @@
 Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery, and parabiosis partner age.
 Author: Maitha Aldhaheri ([ORCID 0009-0002-4798-7482](https://orcid.org/0009-0002-4798-7482))
 
+[![DOI](https://sandbox.zenodo.org/badge/github/1471734355.svg)](https://sandbox.zenodo.org/records/651552)
+
 ## Overview
 
 Studies of the aging transcriptome usually look for genes that change with
@@ -151,6 +153,10 @@ repository, and each submitted version is a tagged GitHub release.
 ## How to cite
 
 See `CITATION.cff`. GitHub shows a "Cite this repository" button for it.
+Each release is archived on the Zenodo sandbox, a test service:
+DOI 10.5072/zenodo.651552 (all versions), record at
+<https://sandbox.zenodo.org/records/651552>. Sandbox DOIs are not
+registered, so use the record link instead of doi.org.
 
 ## Contact
 
