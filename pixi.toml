@@ -6,7 +6,7 @@ description = "Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 20
 authors = ["Maitha Aldhaheri <maitha.aldhaheri@mbzuai.ac.ae>"]
 channels = ["conda-forge", "bioconda"]
 platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
-version = "1.0.0"
+version = "1.0.1"
 
 [dependencies]
 quarto = ">=1.9"
