@@ -1,13 +1,14 @@
-# Apptainer image of this project, made from the Docker image (lesson 08).
-# Build on Linux (or WSL2, or the cluster) after pushing the Docker image:
-#   apptainer build containers/PROJECT.sif containers/apptainer.def
-# Or straight from a local Docker image, without this file:
-#   apptainer build containers/PROJECT.sif docker-daemon://PROJECT:0.1.0
-Bootstrap: docker
-From: ghcr.io/MaithaAldhaheri/parabiosis-brain-stability:0.1.0
+# Apptainer image of this project, made from the local Docker image.
+# Build on Linux (or WSL2) after building or loading the Docker image:
+#   apptainer build containers/parabiosis-brain-stability.sif containers/apptainer.def
+# Then run the workflow from the project folder:
+#   apptainer run containers/parabiosis-brain-stability.sif snakemake --cores 1
+Bootstrap: docker-daemon
+From: parabiosis-brain-stability:1.0.0
 
 %runscript
     exec /entrypoint.sh "$@"
 
 %labels
     Project parabiosis-brain-stability
+    Version 1.0.0

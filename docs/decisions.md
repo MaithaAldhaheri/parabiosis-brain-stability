@@ -25,6 +25,14 @@ Choices made in this project, why, and what else was considered.
   Windows builds, so it is limited to Linux and macOS. Windows users can run
   the analysis through WSL2 or the container.
 
+- **Container built from the lock file.** The Docker image installs the
+  `pipeline` environment from `pixi.lock`, so it has exactly the same
+  software as the Pixi environment. It is built for Linux x86_64
+  (`--platform linux/amd64`), the platform the lock file and GitHub use. The
+  saved image is attached to the GitHub release rather than pushed to a
+  container registry, so no extra account or token is needed. Running the
+  workflow in the container gave the same results as on macOS.
+
 ## Data
 
 - **Download the single file directly instead of through ExperimentHub's

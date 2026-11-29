@@ -1,7 +1,12 @@
 # containers
 
-Recipes for container images of this project's environment:
+Container recipes for this project's software, built from `pixi.lock`.
 
-- `Dockerfile`: builds an image whose software comes from `pixi.lock`
-  (lesson 08), so the container and your laptop cannot drift apart.
-- `apptainer.def`: the same for HPC clusters that use Apptainer.
+- `Dockerfile`: builds a Docker image of the `pipeline` environment (R,
+  Bioconductor packages, Snakemake, Quarto) for Linux x86_64. Build and run
+  commands are in the main README (Container section).
+- `apptainer.def`: builds an Apptainer image from the local Docker image, for
+  HPC clusters. Not tested, as Apptainer needs Linux.
+
+The saved image (`parabiosis-brain-stability_1.0.0.tar.gz`) is attached to the
+GitHub release; it is not stored in the repository.
