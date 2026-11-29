@@ -2,6 +2,8 @@
 Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery, and parabiosis partner age.
 Author: Maitha Aldhaheri ([ORCID 0009-0002-4798-7482](https://orcid.org/0009-0002-4798-7482))
 
+[![Reproduce](https://github.com/MaithaAldhaheri/parabiosis-brain-stability/actions/workflows/reproduce.yml/badge.svg)](https://github.com/MaithaAldhaheri/parabiosis-brain-stability/actions/workflows/reproduce.yml)
+
 [![DOI](https://sandbox.zenodo.org/badge/github/1471734355.svg)](https://sandbox.zenodo.org/records/651552)
 
 ## Overview
@@ -162,6 +164,13 @@ registered, so use the record link instead of doi.org.
 
 Open an issue on this repository, or email Maitha Aldhaheri at
 maitha.aldhaheri@mbzuai.ac.ae.
+
+## Contributing
+
+Bug reports and suggestions are welcome as issues. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for how to contribute,
+[`CONTRIBUTORS.md`](CONTRIBUTORS.md) for who has contributed, and
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for the code of conduct.
 
 ## License
 
