@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Gene Stability in the Aging and Parabiosed Mouse Brain"
-abstract: "Pseudobulk analysis of mouse brain scRNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery and parabiosis partner age."
+abstract: "Pseudobulk analysis of mouse brain single-cell RNA-seq (Ximerakis et al. 2023) testing which genes stay stable across age, surgery, and parabiosis partner age, and which are candidate reference genes."
 type: software
 authors:
   - given-names: "Maitha"
@@ -10,5 +10,35 @@ authors:
     orcid: "https://orcid.org/0009-0002-4798-7482"
 repository-code: "https://github.com/MaithaAldhaheri/parabiosis-brain-stability"
 license: MIT
-version: 0.1.0
-date-released: "2026-11-25"
+version: 1.0.0
+date-released: "2026-11-29"
+keywords:
+  - aging
+  - parabiosis
+  - single-cell RNA-seq
+  - reference genes
+  - reproducibility
+references:
+  - type: article
+    authors:
+      - family-names: "Ximerakis"
+        given-names: "Methodios"
+      - family-names: "Holton"
+        given-names: "Kristina M."
+    title: "Heterochronic parabiosis reprograms the mouse brain transcriptome by shifting aging signatures in multiple cell types"
+    journal: "Nature Aging"
+    year: 2023
+    volume: 3
+    doi: "10.1038/s43587-023-00373-6"
+  - type: article
+    authors:
+      - family-names: "González"
+        given-names: "John T."
+      - family-names: "Higgins-Chen"
+        given-names: "Albert T."
+    title: "Age-invariant genes: multi-tissue identification and characterization of murine reference genes"
+    journal: "Aging"
+    year: 2025
+    volume: 17
+    issue: 1
+    doi: "10.18632/aging.206192"
