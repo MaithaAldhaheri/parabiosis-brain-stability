@@ -77,6 +77,32 @@ Snakemake first runs any earlier step whose output is missing:
 A GitHub Action (`.github/workflows/reproduce.yml`) runs `pixi run reproduce`
 on a fresh clone on every push.
 
+## Container
+
+A Docker image with the same software, built from `pixi.lock` (the
+`pipeline` environment, Linux x86_64). Build it from this folder:
+
+```bash
+docker build --platform linux/amd64 -f containers/Dockerfile -t parabiosis-brain-stability:1.0.0 .
+```
+
+or load the saved image attached to the GitHub release:
+
+```bash
+docker load -i parabiosis-brain-stability_1.0.0.tar.gz
+```
+
+Then run the whole workflow inside it, with this folder mounted:
+
+```bash
+docker run --rm --platform linux/amd64 -v "$PWD":/work -w /work parabiosis-brain-stability:1.0.0 snakemake --cores 1
+```
+
+On Linux, add `--user "$(id -u):$(id -g)"` so the output files belong to you.
+The container gives the same results as the Pixi environment on macOS (about
+2 minutes on an Apple silicon laptop, under emulation). Image ID:
+`sha256:369a2df54f2a5e56f7e77581f8646ea092c7f095440fb6cb157ced380e5e5ee0`.
+
 ## Expected Outputs
 
 - `reports/parabiosis-report.html`: the report, with all results, tables and
