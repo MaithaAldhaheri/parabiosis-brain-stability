@@ -7,3 +7,5 @@ Documentation that does not fit in the main README.
 - `structure.md`: the folder layout of the repository.
 - `software-versions.txt`: every package in the environment with its exact
   version, exported from `pixi.lock` with `pixi list --explicit`.
+- `rulegraph.svg` (and `rulegraph.dot`): the Snakemake rule graph, made with
+  `pixi run -e pipeline snakemake --rulegraph`.
