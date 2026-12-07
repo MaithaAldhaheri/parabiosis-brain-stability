@@ -101,6 +101,8 @@ Snakemake first runs any earlier step whose output is missing:
 | `pixi run part-b` | Part B: what parabiosis changes |
 | `pixi run part-c` | Part C: genes stable across all six groups |
 | `pixi run report` | Renders the Quarto report |
+| `pixi run dry-run` | Lists the workflow steps that would run, without running them |
+| `pixi run clean` | Deletes all results, the report and the docs files, but keeps the raw data |
 
 `pixi run reproduce` also makes two documentation files in `docs/`: the
 workflow drawn as a graph (`pixi run rulegraph`) and the version of every

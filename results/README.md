@@ -1,6 +1,7 @@
 # results
 
-Made by the analysis scripts and rebuilt by `pixi run reproduce`. Tables are
+Made by the analysis scripts and rebuilt by `pixi run reproduce`;
+`pixi run clean` deletes them. Tables are
 tab-separated (`.tsv`). Each part also saves all its results in one `.rds`
 file, which the report reads.
 
