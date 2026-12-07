@@ -137,6 +137,8 @@ Choices made in this project, why, and what else was considered.
 
 - **The rule graph and the version list are made by `reproduce`, not
   committed.** Both can be made again from the code, so they are not stored
-  in Git. The rule graph task first runs `dot -c`, which sets up graphviz's
+  in Git. `reproduce` draws the rule graph first, so the report can show it,
+  and the report leaves the figure out when the graph has not been drawn.
+  The rule graph task runs `dot -c` before drawing, which sets up graphviz's
   image formats inside the environment, because Pixi skips that setup when
   it installs graphviz.
