@@ -87,12 +87,14 @@ Install [Pixi](https://pixi.prefix.dev/latest/), then from this folder:
 
 ```bash
 pixi install --locked   # builds the exact environment recorded in pixi.lock
+pixi run dry-run        # optional: lists the steps that will run, without running them
 pixi run reproduce      # downloads the data and rebuilds every result and the report
+pixi run clean          # optional: deletes all outputs to start over, but keeps the raw data
 ```
 
 `pixi run reproduce` runs the Snakemake workflow in `workflow/Snakefile`,
-which runs these steps in order. Each task can also be run on its own, and
-Snakemake first runs any earlier step whose output is missing:
+which runs the first five tasks below in order. Each task can also be run on
+its own, and Snakemake first runs any earlier step whose output is missing:
 
 | Task | What it does |
 |------|--------------|
