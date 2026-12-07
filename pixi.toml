@@ -19,6 +19,7 @@ r-digest = ">=0.6.39,<0.7"
 [tasks]
 check = { cmd = "R --version && quarto --version", description = "Check that the tools work" }
 versions = { cmd = "pixi list -e pipeline --explicit > docs/software-versions.txt", description = "Write every package version to docs/software-versions.txt" }
+clean = { cmd = "rm -rf results/part_a results/part_b results/part_c data/processed/pseudobulk_unpaired.rds data/processed/pseudobulk_all_animals.rds reports/parabiosis-report.html docs/rulegraph.dot docs/rulegraph.svg docs/software-versions.txt", description = "Delete everything the workflow makes, but keep the raw data" }
 
 [feature.pipeline]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
@@ -40,6 +41,7 @@ part-c = { cmd = "snakemake --cores 1 results/part_c/part_c.rds", description = 
 report = { cmd = "snakemake --cores 1 reports/parabiosis-report.html", description = "Render the Quarto report" }
 rulegraph = { cmd = "dot -c && snakemake --rulegraph > docs/rulegraph.dot && dot -Tsvg docs/rulegraph.dot -o docs/rulegraph.svg", description = "Draw the workflow rule graph in docs/" }
 reproduce = { cmd = "pixi run rulegraph && snakemake --cores 1 && pixi run versions", description = "Rebuild the rule graph, all results, the report and the version list from raw data" }
+dry-run = { cmd = "snakemake --cores 1 --dry-run", description = "List the workflow steps that would run, without running them" }
 
 [environments]
 pipeline = ["pipeline"]
