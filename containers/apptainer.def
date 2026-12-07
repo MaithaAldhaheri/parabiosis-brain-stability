@@ -4,11 +4,11 @@
 # Then run the workflow from the project folder:
 #   apptainer run containers/parabiosis-brain-stability.sif snakemake --cores 1
 Bootstrap: docker-daemon
-From: parabiosis-brain-stability:1.0.0
+From: parabiosis-brain-stability:1.0.2
 
 %runscript
     exec /entrypoint.sh "$@"
 
 %labels
     Project parabiosis-brain-stability
-    Version 1.0.0
+    Version 1.0.2
