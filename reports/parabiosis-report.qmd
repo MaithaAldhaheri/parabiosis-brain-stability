@@ -313,6 +313,18 @@ reference-gene candidates from this analysis:
 - **Different gene sets.** Parts A and C filter genes separately, so a gene
   can only be invariant in both if it passed the expression filter in both.
 
+## Conclusion
+
+`r length(part_a$reference_all_u)` genes showed no detected change with age,
+low variability between animals, and good expression in every brain cell type. 
+`r length(cand)` of them stayed stable across all six parabiosis groups as
+well. These are candidate reference genes for aging studies of the brain.
+`r gz_cand_text` With 7–11 animals per group, no gene could be shown to change
+by less than ±`r pct(par$lfc_bound)`%, so the candidates should be checked in
+a larger dataset before they are used. The parabiosis effects were small and
+depended on how batch was handled, so they are less certain than the age
+effects.
+
 ## Software versions
 
 ```{r}
@@ -326,6 +338,29 @@ knitr::kable(data.frame(
 ```
 
 Exact versions of every package are recorded in `pixi.lock`.
+
+## Reproducing this report
+
+Install [Pixi](https://pixi.prefix.dev/latest/), then from the project
+folder:
+
+```bash
+pixi install --locked
+pixi run reproduce
+```
+
+This draws the workflow graph below, downloads the data and checks it
+against its SHA-256 checksum, runs Parts A–C, renders this report and lists
+the software versions. The expected numbers and a container are described in
+the project README.
+
+```{r}
+#| label: fig-rulegraph
+#| fig-cap: "The analysis workflow. Each box is one step, and each arrow shows which step needs the output of another."
+#| fig-alt: "Flow diagram of the Snakemake workflow: download leads to Part A, Part A and the raw data lead to Part B, Parts A and B lead to Part C, and all three parts lead to the report."
+if (file.exists("docs/rulegraph.svg"))
+  knitr::include_graphics("../docs/rulegraph.svg", error = FALSE)
+```
 
 ## References
 
