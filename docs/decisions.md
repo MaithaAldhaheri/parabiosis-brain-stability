@@ -31,7 +31,9 @@ Choices made in this project, why, and what else was considered.
   (`--platform linux/amd64`), the platform the lock file and GitHub use. The
   saved image is attached to the GitHub release rather than pushed to a
   container registry, so no extra account or token is needed. Running the
-  workflow in the container gave the same results as on macOS.
+  workflow in the container gave the same results as on macOS. The image
+  also runs graphviz's setup step (`dot -c`) when it is built, so the
+  workflow graph can be drawn inside the container.
 
 ## Data
 

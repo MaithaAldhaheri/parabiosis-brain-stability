@@ -115,25 +115,27 @@ A Docker image with the same software, built from `pixi.lock` (the
 `pipeline` environment, Linux x86_64). Build it from this folder:
 
 ```bash
-docker build --platform linux/amd64 -f containers/Dockerfile -t parabiosis-brain-stability:1.0.0 .
+docker build --platform linux/amd64 -f containers/Dockerfile -t parabiosis-brain-stability:1.0.2 .
 ```
 
 or load the saved image attached to the GitHub release:
 
 ```bash
-docker load -i parabiosis-brain-stability_1.0.0.tar.gz
+docker load -i parabiosis-brain-stability_1.0.2.tar.gz
 ```
 
-Then run the whole workflow inside it, with this folder mounted:
+Then draw the workflow graph and run the whole workflow inside it, with this
+folder mounted:
 
 ```bash
-docker run --rm --platform linux/amd64 -v "$PWD":/work -w /work parabiosis-brain-stability:1.0.0 snakemake --cores 1
+docker run --rm --platform linux/amd64 -v "$PWD":/work -w /work parabiosis-brain-stability:1.0.2 bash -c "snakemake --rulegraph > docs/rulegraph.dot && dot -Tsvg docs/rulegraph.dot -o docs/rulegraph.svg && snakemake --cores 1"
 ```
 
 On Linux, add `--user "$(id -u):$(id -g)"` so the output files belong to you.
 The container gives the same results as the Pixi environment on macOS (about
-2 minutes on an Apple silicon laptop, under emulation). Image ID:
-`sha256:369a2df54f2a5e56f7e77581f8646ea092c7f095440fb6cb157ced380e5e5ee0`.
+2 minutes on an Apple silicon laptop, under emulation). It makes everything
+`pixi run reproduce` makes except the version list, which needs Pixi. Image
+ID: `sha256:b98360f55211d79e109fe3aa66130777937f74e3642768733461f79b17d4b079`.
 
 ## Expected Outputs
 
