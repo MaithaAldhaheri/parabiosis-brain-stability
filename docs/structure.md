@@ -10,7 +10,7 @@
 | `workflow/` | Snakemake pipeline | Written by hand |
 | `reports/` | Quarto report and its references | Written by hand; the HTML is made by `pixi run report` |
 | `results/` | Result tables and saved results | Made by the analysis scripts |
-| `docs/` | Decision log, project structure, software versions, rule graph | Written by hand; software versions exported from `pixi.lock` |
+| `docs/` | Decision log, project structure, software versions, rule graph | Written by hand; software versions and rule graph made by `pixi run versions` and `pixi run rulegraph` |
 | `containers/` | Dockerfile and Apptainer recipe | Written by hand |
 | `envs/` | Conda environment exports | Exported from `pixi.toml` |
 | `notebooks/` | Not used | — |

@@ -79,6 +79,10 @@ Snakemake first runs any earlier step whose output is missing:
 | `pixi run part-c` | Part C: genes stable across all six groups |
 | `pixi run report` | Renders the Quarto report |
 
+`pixi run reproduce` also makes two documentation files in `docs/`: the
+workflow drawn as a graph (`pixi run rulegraph`) and the version of every
+package (`pixi run versions`). Both tasks can also be run on their own.
+
 A GitHub Action (`.github/workflows/reproduce.yml`) runs `pixi run reproduce`
 on a fresh clone on every push.
 
