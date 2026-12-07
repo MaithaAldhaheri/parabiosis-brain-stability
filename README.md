@@ -21,6 +21,29 @@ parts:
 - **Part B, parabiosis:** what surgery and a young or old partner change.
 - **Part C, stability:** which genes stay stable across all six groups.
 
+## Key Findings
+
+- **Age.** 1084 genes changed with age in at least one of eight brain cell
+  types. 131 genes showed no change and low variability in every cell type,
+  and 124 of them are also well expressed, which makes them candidate
+  reference genes.
+- **Small changes cannot be ruled out.** A stricter test asked whether a
+  gene's expression stayed within 19% between young and old animals. No
+  gene passed it in every cell type. With only 8 animals per group, the data
+  are not precise enough to rule out small changes, so "stable" here means
+  no change was detected, not that the gene is proven unchanged.
+- **Parabiosis.** A young partner changed 161 genes in old animals, and an
+  old partner changed none in young animals. Most of these effects shrank
+  once batch was added to the model, so which genes respond depends on how
+  batch is handled.
+- **Stable across all six groups.** 79 genes were stable in both the age
+  comparison and across all six groups, and 75 of them were candidate
+  reference genes in both.
+- **Published age-invariant genes.** None of the nine genes from González et
+  al. (2025) is among the final candidates.
+
+Full results, tables and figures are in the report.
+
 ## Related Publications
 
 This project has no publication of its own. The data come from
