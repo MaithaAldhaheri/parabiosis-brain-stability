@@ -339,6 +339,29 @@ knitr::kable(data.frame(
 
 Exact versions of every package are recorded in `pixi.lock`.
 
+## Reproducing this report
+
+Install [Pixi](https://pixi.prefix.dev/latest/), then from the project
+folder:
+
+```bash
+pixi install --locked
+pixi run reproduce
+```
+
+This draws the workflow graph below, downloads the data and checks it
+against its SHA-256 checksum, runs Parts A–C, renders this report and lists
+the software versions. The expected numbers and a container are described in
+the project README.
+
+```{r}
+#| label: fig-rulegraph
+#| fig-cap: "The analysis workflow. Each box is one step, and each arrow shows which step needs the output of another."
+#| fig-alt: "Flow diagram of the Snakemake workflow: download leads to Part A, Part A and the raw data lead to Part B, Parts A and B lead to Part C, and all three parts lead to the report."
+if (file.exists("docs/rulegraph.svg"))
+  knitr::include_graphics("../docs/rulegraph.svg", error = FALSE)
+```
+
 ## References
 
 ::: {#refs}
