@@ -17,8 +17,8 @@ identifiers:
     value: "https://sandbox.zenodo.org/records/651552"
     description: "Zenodo sandbox record"
 license: MIT
-version: 1.0.1
-date-released: "2026-11-29"
+version: 1.0.2
+date-released: "2026-12-07"
 keywords:
   - aging
   - parabiosis
