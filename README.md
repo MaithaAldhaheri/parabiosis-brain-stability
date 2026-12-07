@@ -83,14 +83,18 @@ environment is installed and the data downloaded.
 
 ## Reproducing the Analysis
 
-Install [Pixi](https://pixi.prefix.dev/latest/), then from this folder:
+Install [Pixi](https://pixi.prefix.dev/latest/) and Git, then:
 
 ```bash
+git clone https://github.com/MaithaAldhaheri/parabiosis-brain-stability.git
+cd parabiosis-brain-stability
 pixi install --locked   # builds the exact environment recorded in pixi.lock
-pixi run dry-run        # optional: lists the steps that will run, without running them
+pixi run dry-run        # optional: lists the steps that will run
 pixi run reproduce      # downloads the data and rebuilds every result and the report
-pixi run clean          # optional: deletes all outputs to start over, but keeps the raw data
+pixi run clean          # optional: deletes all outputs, keeps the raw data
 ```
+
+When the run finishes, open `reports/parabiosis-report.html` in any browser to read the results.
 
 `pixi run reproduce` runs the Snakemake workflow in `workflow/Snakefile`,
 which runs the first five tasks below in order. Each task can also be run on
