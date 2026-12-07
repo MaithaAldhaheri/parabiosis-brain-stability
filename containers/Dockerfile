@@ -6,15 +6,18 @@
 # prefix.dev GmbH, BSD 3-Clause License
 # (https://github.com/prefix-dev/pixi/blob/main/LICENSE): install the locked
 # environment in a Pixi image, then copy only the environment into a small
-# Ubuntu image. Changes: environment name as a build argument, PATH set for
-# Apptainer, project mounted at /work instead of copied in.
+# Ubuntu image. Changes: environment name as a build argument, graphviz set 
+# up with dot -c, PATH set for Apptainer, project mounted at /work.
 #
 # Build from the project folder (lesson 08):
 #   docker build --platform linux/amd64 -f containers/Dockerfile \
-#     -t parabiosis-brain-stability:1.0.0 .
-# Run the whole workflow with the project folder mounted at /work:
+#     -t parabiosis-brain-stability:1.0.2 .
+# Draw the workflow graph and run the whole workflow, with the project folder
+# mounted at /work:
 #   docker run --rm --platform linux/amd64 -v "$PWD":/work -w /work \
-#     parabiosis-brain-stability:1.0.0 snakemake --cores 1
+#     parabiosis-brain-stability:1.0.2 bash -c "snakemake --rulegraph > \
+#     docs/rulegraph.dot && dot -Tsvg docs/rulegraph.dot -o docs/rulegraph.svg \
+#     && snakemake --cores 1"
 
 ARG PIXI_VERSION=0.83.0
 
@@ -25,6 +28,8 @@ WORKDIR /opt/project
 COPY pixi.toml pixi.lock ./
 # --locked: fail if pixi.lock does not match pixi.toml
 RUN pixi install --locked --environment ${ENV_NAME}
+# Pixi skips graphviz's setup step, so register its image formats here
+RUN pixi run --locked --environment ${ENV_NAME} dot -c
 # A start script that activates the environment, then runs the command
 RUN pixi shell-hook --environment ${ENV_NAME} --shell bash > /shell-hook.sh \
  && printf '#!/bin/bash\n' > /entrypoint.sh \
