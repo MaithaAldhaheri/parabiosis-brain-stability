@@ -134,3 +134,9 @@ Choices made in this project, why, and what else was considered.
   reruns a step only when its script, settings or input data change. The task
   names stayed the same, so the README instructions did not change. The
   download rule has no inputs, so it runs only when the raw file is missing.
+
+- **The rule graph and the version list are made by `reproduce`, not
+  committed.** Both can be made again from the code, so they are not stored
+  in Git. The rule graph task first runs `dot -c`, which sets up graphviz's
+  image formats inside the environment, because Pixi skips that setup when
+  it installs graphviz.

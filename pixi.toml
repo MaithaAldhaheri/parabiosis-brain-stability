@@ -18,6 +18,7 @@ r-digest = ">=0.6.39,<0.7"
 
 [tasks]
 check = { cmd = "R --version && quarto --version", description = "Check that the tools work" }
+versions = { cmd = "pixi list -e pipeline --explicit > docs/software-versions.txt", description = "Write every package version to docs/software-versions.txt" }
 
 [feature.pipeline]
 platforms = ["linux-64", "osx-arm64", "osx-64"]
@@ -37,7 +38,8 @@ part-a = { cmd = "snakemake --cores 1 results/part_a/part_a.rds", description = 
 part-b = { cmd = "snakemake --cores 1 results/part_b/part_b.rds", description = "Part B: what parabiosis changes" }
 part-c = { cmd = "snakemake --cores 1 results/part_c/part_c.rds", description = "Part C: genes stable across all six groups" }
 report = { cmd = "snakemake --cores 1 reports/parabiosis-report.html", description = "Render the Quarto report" }
-reproduce = { cmd = "snakemake --cores 1", description = "Rebuild all results and the report from raw data" }
+reproduce = { cmd = "snakemake --cores 1 && pixi run rulegraph && pixi run versions", description = "Rebuild all results, the report and the docs files from raw data" }
+rulegraph = { cmd = "dot -c && snakemake --rulegraph > docs/rulegraph.dot && dot -Tsvg docs/rulegraph.dot -o docs/rulegraph.svg", description = "Draw the workflow rule graph in docs/" }
 
 [environments]
 pipeline = ["pipeline"]
