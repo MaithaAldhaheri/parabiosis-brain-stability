@@ -33,3 +33,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
+# Made by `pixi run rulegraph` and `pixi run versions`
+docs/rulegraph.dot
+docs/rulegraph.svg
+docs/software-versions.txt
